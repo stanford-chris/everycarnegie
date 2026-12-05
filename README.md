@@ -148,9 +148,6 @@ directory the model has as its cwd. Unconfined, `claude -p` is an agent with a
 shell. The staging also means the describer does not depend on the directory it
 was launched from.
 
-`shelf_life_followup.sh` was a one-off reminder about the Britain gazetteer
-licensing request below; it fired on 15 September 2026 and removed itself.
-
 ## ⚠️ Britain is partial, and here is what it would take
 
 **Most of the 660 British Carnegie libraries are not in this roster.**
@@ -194,7 +191,7 @@ is the stronger reason to ask rather than assume either way.
 
 The ask is therefore for the gazetteer data alone, under CC BY-SA or CC BY.
 The letter (`shelf_life_email.py`) went on 24 August 2026 and a follow-up on
-15 September 2026 (`data/shelf_life_followup_email.txt`); no reply is recorded.
+15 September 2026; no reply is recorded.
 Until one arrives, nothing that posts reads the gazetteer.
 
 Its photographs are all "© Oriel Prizeman" and reserved. That costs nothing: the

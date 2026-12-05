@@ -3,38 +3,9 @@
 shelf_life_email.py — the letter to the AHRC Shelf-Life project, and a page to
 read it on.
 
-✅ **SENT 24 August 2026**, by hand from Mail, to Shelf-lifeproject@cardiff.ac.uk
-cc prizemano@cardiff.ac.uk. Both addresses and the "Professor Oriel Prizeman"
-title were re-verified against their own contact page the same evening.
-
-⚠️ **This line exists because its absence cost a session.** The script only ever
-wrote two draft files and never had a send path, so a finished letter and a
-styled page to read it on sat in data/ looking exactly like work that had gone
-out. On 24 August it was believed sent and was not: a search of all 64 iCloud
-folders found nothing, and Drafts was empty. **Record the sending here, not in
-your memory of it.**
-
-⏳ **Auto-reply the same evening: she is on annual leave until 1 September 2026**,
-so expect nothing before then. That bounce is also the proof of delivery this
-file previously lacked. Its three redirects — PhD admissions, the MSc in
-Sustainable Building Conservation, and RICHeS PERFFORM — are all unrelated;
-there is nobody else to write to and chasing one would be noise. Her signature
-confirms the salutation used: Professor Oriel Prizeman, she/her.
-
-⚠️ Do not read the silence before 1 September as a refusal, and do not chase
-before it. If nothing has come by mid-September, one short follow-up is
-reasonable; the fallback needs no permission in the meantime.
-
-✅ **FOLLOW-UP SENT 15 September 2026**, same thread, same addresses. The
-`com.chrisstanford.shelflifefollowup` job fired at 09:00 as scheduled, mailed
-the reminder, deleted its own plist and boots itself out — confirmed gone from
-`launchctl list` and the plist absent from `~/Library/LaunchAgents` afterwards,
-so it will not nag again next September. Text as actually sent is in
-`data/shelf_life_followup_email.txt`; it drops the "back from leave" clause
-(unverified — Cardiff's term dates were never checked) and merges the no-rush
-sentence with a semicolon rather than two sentences. No reply yet. Per the
-job's own reasoning: one follow-up is reasonable, a second would not be — the
-two-file fallback stands if this goes unanswered too.
+✅ **Sent 24 August 2026**, by hand from Mail, with one follow-up on 15 September
+2026. No reply. One follow-up was reasonable and a second would not be: the
+two-file fallback stands if this goes unanswered.
 
 If they say yes, the Cardiff credit has to go
 into the pinned post BEFORE the first British library posts from their records:
