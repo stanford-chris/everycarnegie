@@ -34,6 +34,7 @@ import json
 import os
 import random
 import re
+import urllib.parse
 from datetime import datetime
 from pathlib import Path
 
@@ -41,6 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 IMAGES = os.path.join(DATA, "carnegie_images.csv")
 ROSTER = os.path.join(DATA, "carnegie_roster.csv")
+PLACES = os.path.join(DATA, "google_places.json")    # carnegie_places.py
 
 LIMIT = 300          # Bluesky's post length
 
@@ -69,6 +71,27 @@ def library_id(row):
     """
     key = f"{row['name']}|{row['city']}|{row['region']}"
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
+
+
+def places():
+    """{library_id: {"place_id": ..., "checked": ...}}, empty until looked up."""
+    if not os.path.exists(PLACES):
+        return {}
+    with open(PLACES) as f:
+        return json.load(f)
+
+
+def map_url(row):
+    """Google's own entry for the building where one was matched on its address
+    (carnegie_places.py), otherwise the roster's coordinates, otherwise ""."""
+    place_id = places().get(library_id(row), {}).get("place_id")
+    if place_id:
+        query = ", ".join(p for p in (row["address"].strip(), row["city"].strip(),
+                                      region_of(row)) if p)
+        return "https://www.google.com/maps/search/?" + urllib.parse.urlencode(
+            {"api": 1, "query": query, "query_place_id": place_id})
+    lat, lon = (row.get("lat") or "").strip(), (row.get("lon") or "").strip()
+    return f"https://www.google.com/maps?q={lat},{lon}" if lat and lon else ""
 
 
 _CPI = None
@@ -310,14 +333,11 @@ def compose(row, with_address=True):
     if with_address and address and address.lower() != head.split(",")[0].strip().lower():
         lines.append(address)
 
-    # Same pattern as everylibrary: a "📍 Map" line built from the roster's own
-    # lat/lon, no new geocoding needed. Tied to with_address, not to whether an
-    # address line was actually printed, so an Irish entry with no separate
-    # address line still gets a pin; and it drops together with the address in
-    # build()'s last-resort trim, since a pin with no address above it to
-    # explain it is not worth the characters it costs.
-    lat, lon = row.get("lat", "").strip(), row.get("lon", "").strip()
-    if with_address and lat and lon:
+    # Same pattern as everylibrary: a "📍 Map" line, linked to map_url(). Tied
+    # to with_address, not to whether an address line was actually printed, so
+    # an Irish entry with no separate address line still gets a pin; and it
+    # drops together with the address in build()'s last-resort trim.
+    if with_address and map_url(row):
         lines.append("📍 Map")
     lines.append("")
 

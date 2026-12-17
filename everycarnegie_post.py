@@ -248,16 +248,14 @@ def build_post(row):
         tb.link(subject, article)
         rest = text[len(subject):]
 
-    # Same as everylibrary: a "📍 Map" line built from the roster's own lat/lon.
-    # cp.compose() already decided whether to print it (and, in the last-resort
-    # trimmed case, whether it survived alongside the address); this just turns
-    # the literal marker it left behind into a link facet.
-    lat, lon = (row.get('lat') or '').strip(), (row.get('lon') or '').strip()
+    # cp.compose() already decided whether to print the "📍 Map" line; this
+    # just turns the literal marker it left behind into a link facet.
+    url = cp.map_url(row)
     map_marker = '📍 Map'
-    if lat and lon and map_marker in rest:
+    if url and map_marker in rest:
         head, sep, tail = rest.partition(map_marker)
         tb.text(head)
-        tb.link('📍 Map', f'https://www.google.com/maps?q={lat},{lon}')
+        tb.link('📍 Map', url)
         rest = tail
 
     who = cp.typographic(cp.credit_name(row['photographer']))

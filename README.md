@@ -71,11 +71,13 @@ initial or an abbreviation ("Frank L. Packard", "Steel Co. and"). A row with no 
 gets no reply. Hashtags stay on the first post: hashtag feeds index top-level posts
 only.
 
-**"📍 Map" links the row's own `lat`/`lon` to Google Maps** (`https://www.google.com/maps?q=<lat>,<lon>`),
-when the row has them: only 31% do (see the coverage table above), so most posts carry no pin.
-It follows the address and shares its fate: tied to `with_address` rather than to whether an
-address line actually printed, and dropped together with the address if `build()`'s last-resort
-length trim needs the room.
+**"📍 Map" links Google's own entry for the building where one was matched**, otherwise the row's
+`lat`/`lon` pin, otherwise there is no Map line (`map_url()` in `carnegie_post_preview.py`).
+`carnegie_places.py` runs daily at 5:30 p.m. (`com.chrisstanford.everycarnegieplaces`), looking up
+95 libraries a day with a Google Maps Demo Key (Keychain `google-maps-demo-key`) and keeping a
+place ID only when Google's address has the roster's street number, street and town. Libraries with
+no street number are never looked up. The IDs are in `data/google_places.json` (not tracked).
+The line follows the address: it drops with it if `build()`'s last-resort length trim needs the room.
 
 **The grant in today's money** comes from `data/cpi.json`, the Minneapolis
 Fed's annual index, which splices the historical series onto CPI-U. CPI-U

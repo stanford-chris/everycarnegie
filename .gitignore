@@ -42,3 +42,6 @@ data/link_check.json
 data/post_state.json
 
 .DS_Store
+
+# Google place IDs from carnegie_places.py, looked up again for free.
+data/google_places.json
